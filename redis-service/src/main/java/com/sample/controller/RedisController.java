@@ -1,11 +1,12 @@
 package com.sample.controller;
 
-import org.springframework.web.bind.annotation.*;
-
 import com.sample.service.impl.RedisServiceImpl;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/redis")
+@Slf4j
 public class RedisController {
 
     private final RedisServiceImpl redisService;
@@ -16,6 +17,7 @@ public class RedisController {
 
     @PostMapping("/save")
     public String save(@RequestParam String key, @RequestParam String value) {
+        log.info("Save key: {} and value: {}", key, value);
         redisService.saveData(key, value);
         return "Saved!";
     }

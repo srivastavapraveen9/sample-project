@@ -15,7 +15,7 @@ spring:
     properties:
       hibernate.format_sql: false
 server:
-  port: 8081
+  port: 9090
 resilience4j:
   circuitbreaker:
     instances:

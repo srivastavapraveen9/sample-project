@@ -31,13 +31,13 @@ public class EmployeeController {
     }
 
     @PostMapping
-    public ResponseEntity<Map<String, String>> createEmployee(@RequestBody Employee employee) {
+    public ResponseEntity<Employee> createEmployee(@RequestBody Employee employee) {
         log.info("create employee request : {}", employee);
-        service.saveEmployee(employee);
+        Employee employee1 = service.saveEmployee(employee);
         Map<String, String> map = new HashMap<>();
         map.put("message", "Successfully created...");
         log.info("Successfully created employee");
-        return new ResponseEntity<>(map, HttpStatus.CREATED);
+        return new ResponseEntity<>(employee1, HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
@@ -54,5 +54,14 @@ public class EmployeeController {
     public ResponseEntity<Void> deleteEmployee(@PathVariable Long id) {
         service.deleteEmployee(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/search")
+    public List<Employee> searchEmployees(
+            @RequestParam(required = false) Long id,
+            @RequestParam(required = false) String name,
+            @RequestParam(required = false) String department) {
+
+        return service.searchEmployees(id, name, department);
     }
 }

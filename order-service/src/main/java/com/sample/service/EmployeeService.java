@@ -16,4 +16,5 @@ public interface EmployeeService {
 
 	public Employee saveEmployee(Employee employee);
 
+	public List<Employee> searchEmployees(Long id, String name, String department);
 }

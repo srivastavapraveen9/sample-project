@@ -1,6 +1,6 @@
 # Use an official OpenJDK runtime as a parent image
-FROM openjdk:8-jdk-alpine
-
+# FROM openjdk:8-jdk-alpine
+FROM eclipse-temurin:8-jdk-alpine
 # Set the working directory inside the container
 WORKDIR /app
 
